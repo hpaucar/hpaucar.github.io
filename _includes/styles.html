@@ -40,15 +40,15 @@
 }
 </style>
 <style data-8b-part="layers">
-@layer tokens, base, atoms, layout, sections, scenes;
+@layer tokens, base, atoms, layout, sections, scenes, theme;
 </style>
 <style data-8b-part="tokens">
 @layer tokens {
 :root {
-  --color-1: #11138d;
-  --color-2: #ed008e;
-  --color-3: #f3f3fa;
-  --color-4: #07061f;
+  --color-1: #121212;
+  --color-2: #4aa9e9;
+  --color-3: #e6e9e8;
+  --color-4: #252727;
   --font-1: "Gabarito", "Gabarito Fallback", Arial, sans-serif;
   --font-2: "Rethink Sans", "Rethink Sans Fallback", Arial, sans-serif;
   --radius-1: 999px;
@@ -650,3 +650,65 @@
 <script data-8b-part="motion-gate">
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
 </script>
+<style data-8b-part="theme:dark">
+/* Dark theme based on the Platzi card: black page, charcoal rounded cards,
+   soft white text, blue accent, green and yellow as second inks. */
+@layer theme {
+  :root {
+    --color-5: #252727; /* card */
+    --color-6: #a9b0ae; /* muted text */
+    --color-7: #6be38a; /* green */
+    --color-8: #f5d14a; /* yellow */
+    --radius-2: clamp(24px, 3vw, 40px);
+    --card-gap: clamp(8px, 1.4vw, 20px);
+  }
+
+  /* Sections that were light or full blue become charcoal cards on the black page */
+  #inks, #studio, #workshops, #runs, #faq, #footer {
+    margin: var(--card-gap);
+    border-radius: var(--radius-2);
+    background: var(--color-5);
+    color: var(--color-3);
+  }
+  #footer { margin-bottom: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
+  #studio [data-8b-motion~="register"], #faq [data-8b-motion~="register"] { --register-ink: var(--color-2); }
+  #faq :focus-visible { outline-color: var(--color-2); }
+
+  /* Divider lines: light instead of dark */
+  #inks .inks__list, #inks .inks__list > div,
+  #workshops .workshops__list, #workshops .session,
+  #runs .run, #faq .faq__item,
+  #quote .quote__lines > div { border-color: color-mix(in srgb, var(--color-3) 22%, transparent); }
+  #runs .runs__log, #footer .footer__cols, #faq .faq__list,
+  #quote .quote__lines { border-top-color: color-mix(in srgb, var(--color-3) 55%, transparent); }
+  #studio .studio__kit > div { border-top-color: var(--color-2); }
+
+  /* Secondary text */
+  #workshops .session__text, #runs .run__job, #footer .footer__base,
+  #quote .quote__note, #press .press__note { color: var(--color-6); }
+
+  /* Hero panel: a charcoal card like the photo */
+  #press .press__panel { color: var(--color-3); }
+  #press .press__band { background: var(--color-5); }
+  #press .press__band:first-child { border-start-start-radius: var(--radius-2); border-end-start-radius: var(--radius-2); }
+  #press .press__band:last-child { border-start-end-radius: var(--radius-2); border-end-end-radius: var(--radius-2); }
+
+  /* Quote ticket */
+  .m-surface { background: var(--color-5); color: var(--color-3); }
+  .m-btn-2::before { background: var(--color-2); }
+  .m-btn-2:hover .m-btn-2__label { color: var(--color-1); }
+
+  /* Overprint graphics: light inks on dark paper (screen instead of multiply) */
+  #inks .inks__plate, #process .sheet__plate { mix-blend-mode: screen; }
+  #inks .inks__plate--blue { color: var(--color-2); }
+  #inks .inks__plate--pink { color: var(--color-7); }
+  #process .sheet, #process .sheet__under { background: var(--color-5); border-radius: 12px; }
+  #process .sheet__plate--blue { color: var(--color-2); }
+  #process .sheet__plate--pink { color: var(--color-8); }
+
+  /* Mobile menu: dark overlay with light links */
+  #nav .nav__menu { background: var(--color-1); color: var(--color-3); }
+  #nav .nav__menu-links a { color: var(--color-3); }
+  #nav .nav__menu :focus-visible { outline-color: var(--color-2); }
+}
+</style>
