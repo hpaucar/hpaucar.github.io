@@ -1,6 +1,6 @@
 # Jekyll configuration for hpaucar.github.io
 title: "Herminio Paucar"
-description: "Software engineer and professor at Universidad Nacional Mayor de San Marcos (UNMSM, FISI). Algorithms, data structures, parallel programming and research in HPC and context-aware multi-agent systems."
+description: "Software engineer and associate professor at Universidad Nacional Mayor de San Marcos (UNMSM, FISI). Algorithms, data structures, parallel programming and research in HPC and context-aware multi-agent systems."
 url: "https://hpaucar.github.io"
 baseurl: ""
 lang: en

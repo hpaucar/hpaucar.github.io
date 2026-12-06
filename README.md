@@ -1,6 +1,6 @@
 ## hpaucar.github.io
 
-Personal website of Herminio Paucar, professor at UNMSM (FISI). Built with Jekyll on GitHub Pages, using the free "print studio" template by [8B](https://8b.com/templates/dotdrum/) (MIT, see `LICENSE-TEMPLATE` and `CREDITS.md`).
+Personal website of Herminio Paucar, associate professor at UNMSM (FISI). Built with Jekyll on GitHub Pages, using the free "print studio" template by [8B](https://8b.com/templates/dotdrum/) (MIT, see `LICENSE-TEMPLATE` and `CREDITS.md`).
 
 ### Edit the content
 - `_config.yml`: name, email, social links, navigation.
