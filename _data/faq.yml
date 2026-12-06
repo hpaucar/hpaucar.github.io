@@ -1,0 +1,13 @@
+# Shown in the pink "faq" section (native <details>). Answers accept HTML.
+- q: Where are the course materials?
+  a: 'Slides, labs and code for each course are on my <a class="m-link" href="https://github.com/hpaucar">GitHub</a>. Each semester has its own repository.'
+- q: Do you advise theses?
+  a: 'Yes. I advise undergraduate and graduate theses in high-performance computing, simulators, context-aware multi-agent systems, MQTT and ontologies. Write to me with a one-page idea.'
+- q: Which languages do you use in class?
+  a: 'Mostly Java, C and C++, with Go and Python for some labs and research projects. Databases: MySQL and PostgreSQL.'
+- q: Any useful guides?
+  a: '<a class="m-link" href="https://hpaucar.files.wordpress.com/2018/03/quick-guide-latex.pdf">A quick guide to LaTeX</a>, <a class="m-link" href="http://www.sbc.org.br/documentos-da-sbc/category/153-provas-e-gabaritos-do-poscomp">POSCOMP exams</a>, a <a class="m-link" href="https://www.youtube.com/watch?v=jSJ8xhKtfP4&amp;list=PLTd5ehIj0goMCnj6V5NdzSIHBgrIXckGU">Git video tutorial</a> and the <a class="m-link" href="https://rogerdudler.github.io/git-guide/index.es.html">Git commands guide</a>.'
+- q: Do you have cheat sheets?
+  a: 'Yes: the <a class="m-link" href="/cheat-sheets/linux-commands-cheat-sheet.pdf">Linux commands cheat sheet</a> and the <a class="m-link" href="/cheat-sheets/docker-cheat-sheet.pdf">Docker cheat sheet</a>.'
+- q: How do I start in competitive programming?
+  a: 'Read Halim &amp; Halim, <em>Competitive Programming</em> (3rd ed.); McDowell, <em>Cracking the Coding Interview</em> (6th ed.); and Cormen et al., <em>Introduction to Algorithms</em>. Then join the <a class="m-link" href="https://gpcunmsm.github.io/">competitive programming group</a> (<a class="m-link" href="https://github.com/gpcunmsm">GitHub</a>) and follow this <a class="m-link" href="https://codeforces.com/blog/entry/23054">Codeforces guide</a>.'

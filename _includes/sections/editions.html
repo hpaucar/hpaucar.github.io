@@ -1,0 +1,29 @@
+<!-- editions: eight courses in four staggered lanes (animation: scene:editions-pistons). Keep exactly 8 courses in _data/courses.yml. -->
+<section id="editions" class="editions" data-8b-section="editions" aria-labelledby="editions-title">
+  <div class="wrap grid editions__head">
+    <h2 id="editions-title" class="m-text-2" data-8b-motion="register">Courses I teach.</h2>
+    <p class="m-text-5">Undergraduate courses at FISI, UNMSM, for the Software Engineering and Computer Science programs. Materials and labs are open on GitHub.</p>
+  </div>
+  <div class="wrap editions__rack">
+    {%- for lane in (0..3) %}
+    {%- assign start = lane | times: 2 %}
+    {%- assign mod = lane | modulo: 2 %}
+    <div class="editions__lane {% if mod == 0 %}editions__lane--low{% else %}editions__lane--high{% endif %}" data-8b-items=":scope > .edition">
+      {%- if mod == 0 %}
+      <div class="editions__trail m-trail" aria-hidden="true"></div>
+      {%- endif %}
+      {%- for c in site.data.courses offset: start limit: 2 %}
+      <article class="edition">
+        <figure class="m-photo edition__photo"><img src="{{ c.photo }}" alt="{{ c.alt }}" width="1600" height="2400" loading="lazy"></figure>
+        <h3 class="m-text-6">{{ c.title }}</h3>
+        <p class="edition__meta m-text-4">{{ c.meta }}</p>
+        <p class="edition__buy"><span class="edition__price">{{ c.code }}</span><a class="m-link" href="{{ c.url }}">Materials</a></p>
+      </article>
+      {%- endfor %}
+      {%- if mod == 1 %}
+      <div class="editions__trail m-trail" aria-hidden="true"></div>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </div>
+</section>

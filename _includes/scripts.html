@@ -1,0 +1,281 @@
+<script data-8b-part="section-script:nav">
+(() => {
+  const nav = document.getElementById('nav');
+  const toggle = nav.querySelector('.nav__toggle');
+  const close = nav.querySelector('.nav__close');
+  const menu = document.getElementById('menu');
+  let last = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (Math.abs(y - last) > 2) {
+      nav.toggleAttribute('data-hidden', y > last && y > 160 && menu.hidden);
+      last = y;
+    }
+    nav.toggleAttribute('data-scrolled', y > 24);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const setOpen = open => {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); }
+  };
+  toggle.addEventListener('click', () => setOpen(true));
+  close.addEventListener('click', () => { setOpen(false); toggle.focus(); });
+  menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
+})();
+</script>
+<script data-8b-part="section-script:press">
+(() => {
+  const section = document.getElementById('press');
+  if (!section || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([entry]) => section.toggleAttribute('data-offscreen', !entry.isIntersecting)).observe(section);
+})();
+</script>
+<script data-8b-part="section-script:quote">
+(() => {
+  // Request builder: copies the chosen options to the ticket and builds the mailto link (no prices).
+  const form = document.querySelector('#quote .quote__form');
+  const ticket = document.querySelector('#quote .quote__ticket');
+  if (!form || !ticket) return;
+  const out = name => ticket.querySelector(`[data-out="${name}"]`);
+  const mail = ticket.querySelector('[data-quote-mail]');
+  const address = mail.getAttribute('href').split('?')[0];
+  const update = () => {
+    ['service', 'format', 'language'].forEach(name => {
+      const input = form.querySelector(`input[name="${name}"]:checked`);
+      if (input && out(name)) out(name).textContent = input.dataset.label;
+    });
+    const topic = form.querySelector('select[name="topic"]').selectedOptions[0];
+    if (topic) out('topic').textContent = topic.textContent.trim();
+    const lines = [...ticket.querySelectorAll('.quote__lines > div')].map(row => `${row.querySelector('dt').textContent}: ${row.querySelector('dd').textContent}`);
+    lines.push('', 'Dates and details:', '');
+    mail.href = `${address}?subject=${encodeURIComponent(mail.dataset.subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  };
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', event => event.preventDefault());
+  update();
+})();
+</script>
+<script data-8b-part="section-script:contact">
+(() => {
+  // Opens the visitor's email app with the message ready (GitHub Pages has no form backend).
+  const form = document.querySelector('#contact .contact__form');
+  if (!form) return;
+  const status = form.querySelector('[data-sent]');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const body = `${data.get('message') || ''}\n\n${data.get('name')} <${data.get('email')}>`;
+    location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent('Message from hpaucar.github.io')}&body=${encodeURIComponent(body)}`;
+    status.hidden = false;
+  });
+})();
+</script>
+<script data-8b-part="motion-kit">
+(() => {
+const live = document.documentElement.hasAttribute('data-8b-live');
+const measures = new Set();
+let queued = false;
+const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
+const remeasure = () => {
+if (queued) return;
+queued = true;
+requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
+};
+const realign = () => document.getAnimations().forEach(animation => {
+if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
+});
+window.motionKit = {
+live,
+box(element) {
+if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
+let x = 0, y = 0, node = element;
+while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
+return { x, y, w: element.offsetWidth, h: element.offsetHeight };
+},
+set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
+measure(fn) { if (!live) return; measures.add(fn); run(fn); },
+scene(id, fn) {
+if (!live) return;
+try { fn(); } catch (error) {
+console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
+document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
+}
+}
+};
+if (!live) { window.motionReady = Promise.resolve(); return; }
+const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
+let items;
+try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
+items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
+});
+number();
+measures.add(number);
+requestAnimationFrame(realign);
+new ResizeObserver(remeasure).observe(document.body);
+document.fonts?.ready.then(remeasure);
+addEventListener('load', remeasure);
+window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
+let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+const inner = (node, dy) => {
+for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
+if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
+}
+return false;
+};
+const step = now => {
+current += (target - current) * (1 - Math.exp(-5.3 * Math.min(0.05, (now - last) / 1000)));
+last = now;
+if (Math.abs(target - current) < 0.5) current = target;
+scrollTo({ top: current, behavior: 'instant' });
+if (current !== target) requestAnimationFrame(step); else running = false;
+};
+addEventListener('wheel', event => {
+if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+event.preventDefault();
+if (!running) target = current = scrollY;
+const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
+target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+}, { passive: false });
+kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live) return;
+const at = element => {
+const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
+return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
+};
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
+let queued = false;
+const check = () => {
+queued = false;
+pending = pending.filter(item => {
+if (item.y > scrollY + innerHeight * item.at) return true;
+item.element.classList.add('is-in');
+return false;
+});
+};
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+addEventListener('scroll', queue, { passive: true });
+})();
+(() => {
+if (!window.motionKit.live) return;
+const sheet = new CSSStyleSheet();
+sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
+const watched = new WeakSet();
+const scan = () => document.getAnimations().forEach(animation => {
+const element = animation.effect?.target;
+if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
+watched.add(element);
+watch.observe(element);
+});
+scan();
+addEventListener('load', scan);
+document.addEventListener('animationstart', scan, true);
+})();
+(() => {
+const kit = window.motionKit;
+kit.track = () => {};
+if (!kit.live) return;
+const named = { top: 0, center: 0.5, bottom: 1 };
+const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
+kit.track = (element, start, end, fn) => {
+const [s0, v0] = point(start), [s1, v1] = point(end);
+let queued = false;
+const run = () => {
+queued = false;
+const box = element.getBoundingClientRect(), vh = innerHeight;
+const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
+fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+};
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+kit.measure(run);
+};
+})();
+</script>
+<script data-8b-part="scene-script:press-pass">
+motionKit.scene('press-pass', () => {
+  const section = document.getElementById('press');
+  const lanes = [...section.querySelectorAll('.press__art .lane')];
+  const bands = [...section.querySelectorAll('.press__band')];
+  const panel = section.querySelector('.press__panel');
+  const drums = lanes.map(lane => lane.querySelector('.drum'));
+  if (!panel || !lanes.length || lanes.length !== bands.length || drums.includes(null)) throw new Error('press-pass: lanes and bands must match');
+  motionKit.measure(() => {
+    const top = section.getBoundingClientRect().top;
+    const box = panel.getBoundingClientRect();
+    const panelBottom = box.bottom - top;
+    const distance = Math.max(1, section.offsetHeight - innerHeight);
+    const end = Math.min(1, Math.max(0.55, (panelBottom - innerHeight * 0.85) / distance));
+    motionKit.set(section, { '--press-run': `${(end * distance).toFixed(1)}px` });
+    drums.forEach((drum, index) => {
+      const rect = motionKit.box(drum);
+      const band = bands[index].getBoundingClientRect();
+      const centre = rect.y + rect.h / 2 - top - scrollY;
+      motionKit.set(drum, {
+        '--press-dx': `${(band.left + scrollX + band.width / 2 - rect.x - rect.w / 2).toFixed(2)}px`,
+        '--press-dy': `${(panelBottom - centre).toFixed(2)}px`
+      });
+      motionKit.set(bands[index], { '--press-d': `${(panelBottom - centre).toFixed(2)}px`, '--press-h': `${band.height.toFixed(2)}px` });
+    });
+  });
+});
+</script>
+<script data-8b-part="scene-script:process-run">
+motionKit.scene('process-run', () => {
+  const section = document.getElementById('process');
+  const windowBox = section.querySelector('.process__window');
+  const track = section.querySelector('.process__track');
+  if (!windowBox || !track) throw new Error('process-run: stage parts missing');
+  motionKit.measure(() => {
+    const travel = Math.max(0, track.scrollWidth - windowBox.clientWidth);
+    motionKit.set(section, { '--process-travel': `${travel}px`, '--process-height': `${Math.round(innerHeight + Math.max(travel * 1.2, innerHeight * 0.9))}px` });
+  });
+});
+</script>
+<script data-8b-part="scene-script:workshops-index">
+motionKit.scene('workshops-index', () => {
+  const section = document.getElementById('workshops');
+  const lane = section.querySelector('.workshops__lane');
+  const carriage = section.querySelector('.workshops__carriage');
+  if (!lane || !carriage || !section.querySelector('.session')) throw new Error('workshops-index: lane parts missing');
+  let geometry = null, last = 0;
+  const render = progress => {
+    last = progress;
+    if (!geometry) return;
+    const centre = geometry.size / 2 + geometry.travel * progress;
+    geometry.rows.forEach(({ row, at }) => row.toggleAttribute('data-waiting', centre < at));
+  };
+  motionKit.measure(() => {
+    const top = motionKit.box(lane).y;
+    const size = carriage.offsetHeight;
+    const travel = Math.max(0, lane.offsetHeight - size);
+    geometry = { size, travel, rows: [...section.querySelectorAll('.session')].map(row => { const box = motionKit.box(row); return { row, at: box.y - top + Math.min(44, box.h / 2) }; }) };
+    motionKit.set(section, { '--workshops-travel': `${travel}px` });
+    render(last);
+  });
+  motionKit.track(lane, 'top 62%', 'bottom 62%', render);
+});
+</script>
+<script data-8b-part="scene-script:contact-landing">
+motionKit.scene('contact-landing', () => {
+  const box = document.querySelector('#contact .contact__lanes');
+  const lanes = box ? [...box.querySelectorAll('.lane')] : [];
+  if (!lanes.length || lanes.some(lane => !lane.querySelector('.drum'))) throw new Error('contact-landing: lanes missing');
+  motionKit.measure(() => lanes.forEach(lane => motionKit.set(lane, { '--contact-travel': `${Math.max(0, lane.offsetHeight - lane.querySelector('.drum').offsetHeight)}px` })));
+});
+</script>

@@ -1,0 +1,28 @@
+<!-- navigation: top bar: wordmark, section links, CTA button; phone menu overlay -->
+<header id="nav" class="nav" data-8b-section="navigation">
+  <a class="nav__skip" href="#main">Skip to content</a>
+  <div class="nav__shell">
+    <div class="nav__bar wrap">
+      <a class="nav__brand" href="#press" aria-label="Herminio Paucar, back to the top"><span class="nav__mark" aria-hidden="true"><span class="m-disc"></span><span class="m-disc"></span></span><span class="nav__word">hpaucar</span></a>
+      <nav class="nav__links" aria-label="Main">
+        {%- for item in site.nav %}
+        <a class="m-link" href="{{ item.url }}">{{ item.title }}</a>
+        {%- endfor %}
+      </nav>
+      <a class="m-btn nav__cta" href="{{ site.nav_cta.url }}"><span class="m-btn__label">{{ site.nav_cta.title }}</span></a>
+      <button class="m-icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="m-icon-btn__dot" aria-hidden="true"></span><span class="m-icon-btn__name">Open menu</span></button>
+    </div>
+  </div>
+  <div id="menu" class="nav__menu" hidden>
+    <div class="nav__menu-top">
+      <span class="m-text-6">hpaucar</span>
+      <button class="m-icon-btn nav__close" type="button"><span class="m-icon-btn__dot" aria-hidden="true"></span><span class="m-icon-btn__name">Close menu</span></button>
+    </div>
+    <nav class="nav__menu-links" aria-label="Menu">
+      {%- for item in site.nav %}
+      <a class="m-text-2" href="{{ item.url }}">{{ item.title }}</a>
+      {%- endfor %}
+      <a class="m-text-2" href="{{ site.nav_cta.url }}">{{ site.nav_cta.title }}</a>
+    </nav>
+  </div>
+</header>

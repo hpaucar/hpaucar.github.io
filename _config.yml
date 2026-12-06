@@ -1,0 +1,37 @@
+# Jekyll configuration for hpaucar.github.io
+title: "Herminio Paucar Curasma"
+description: "Software engineer and professor at Universidad Nacional Mayor de San Marcos (UNMSM, FISI). Algorithms, data structures, parallel programming and research in HPC and context-aware multi-agent systems."
+url: "https://hpaucar.github.io"
+baseurl: ""
+lang: en
+email: herminiopaucar@gmail.com
+author: Herminio Paucar Curasma
+
+social:
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/herminio-paucar/
+  - name: GitHub
+    url: https://github.com/hpaucar
+  - name: ResearchGate
+    url: https://www.researchgate.net/profile/Herminio-Paucar
+  - name: ORCID
+    url: https://orcid.org/0000-0001-9565-3757
+
+# Navigation (anchors on the home page)
+nav:
+  - { title: Teaching, url: "#inks" }
+  - { title: Courses, url: "#editions" }
+  - { title: Path, url: "#workshops" }
+  - { title: Publications, url: "#runs" }
+  - { title: Contact, url: "#contact" }
+nav_cta: { title: Work with me, url: "#quote" }
+
+markdown: kramdown
+exclude:
+  - README.md
+  - LICENSE-TEMPLATE
+  - CREDITS.md
+  - .vscode
+  - Gemfile
+  - Gemfile.lock
+  - vendor

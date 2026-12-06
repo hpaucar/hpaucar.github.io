@@ -1,0 +1,14 @@
+<!-- faq: questions and answers (native <details>) -->
+<section id="faq" class="faq" data-8b-section="faq" aria-labelledby="faq-title">
+  <div class="wrap grid faq__grid">
+    <h2 id="faq-title" class="m-text-2" data-8b-motion="register">For students.</h2>
+    <div class="faq__list" data-8b-items=":scope > details">
+      {%- for f in site.data.faq %}
+      <details class="faq__item">
+        <summary><span class="m-text-6">{{ f.q }}</span><span class="m-icon-btn" aria-hidden="true"><span class="m-icon-btn__dot"></span></span></summary>
+        <div class="faq__answer"><p>{{ f.a }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

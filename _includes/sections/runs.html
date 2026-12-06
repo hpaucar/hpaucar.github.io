@@ -1,0 +1,14 @@
+<!-- runs: publications set in large type (animation: scene:runs-lens) -->
+<section id="runs" class="runs" data-8b-section="runs" aria-labelledby="runs-title">
+  <div class="wrap">
+    <div class="runs__head grid">
+      <h2 id="runs-title" class="m-text-2" data-8b-motion="register">Selected publications.</h2>
+      <p class="m-text-5">Papers on computational thinking, education technology and network monitoring. Full list on <a class="m-link" href="https://www.researchgate.net/profile/Herminio-Paucar">ResearchGate</a>.</p>
+    </div>
+    <ol class="runs__log" data-8b-items=":scope > li">
+      {%- for p in site.data.publications %}
+      <li class="run"><p class="run__client m-text-6"><a href="https://doi.org/{{ p.doi }}" style="text-decoration:none" title="{{ p.title | escape }}">{{ p.short }}</a></p><p class="run__job">{{ p.venue }} · {{ p.authors }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

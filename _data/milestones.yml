@@ -1,0 +1,36 @@
+# Shown in the "workshops" section: a drum inks each date as you scroll.
+- date: "2013"
+  datetime: "2013-12"
+  title: Software Engineer
+  text: Bachelor of Software Engineering, Universidad Nacional Mayor de San Marcos (UNMSM), Peru.
+  meta: UNMSM · 2009–2013
+  link: https://unmsm.edu.pe/
+  link_text: UNMSM
+- date: "2017"
+  datetime: "2017-09"
+  title: Master of Science
+  text: MSc in Computer Science at PUC-Rio. Software developer on the V3o2 project at TECGRAF.
+  meta: PUC-Rio · 2015–2017
+  link: https://www.puc-rio.br
+  link_text: PUC-Rio
+- date: "2018"
+  datetime: "2018-03"
+  title: University teaching
+  text: Started teaching at the Facultad de Ingeniería de Sistemas e Informática (FISI).
+  meta: UNMSM · since March 2018
+  link: https://sistemas.unmsm.edu.pe/
+  link_text: FISI
+- date: "2019"
+  datetime: "2019-12"
+  title: Full-time professor
+  text: Profesor Ordinario (Auxiliar) at UNMSM, teaching undergraduate and graduate courses and advising theses.
+  meta: UNMSM · since December 2019
+  link: https://unmsm.edu.pe/
+  link_text: UNMSM
+- date: "2021"
+  datetime: "2021-04"
+  title: Doctorate
+  text: PhD in Computer Science at the Distributed Systems and Concurrent Programming Laboratory (LaSDPC), ICMC, University of São Paulo.
+  meta: ICMC-USP · thesis deposited in 2026
+  link: http://lasdpc.icmc.usp.br
+  link_text: LaSDPC

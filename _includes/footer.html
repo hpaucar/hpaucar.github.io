@@ -1,0 +1,26 @@
+<!-- footer: width-filling wordmark, links, address, socials, copyright and the Design: 8B credit -->
+<footer id="footer" class="footer" data-8b-section="footer">
+  <div class="wrap">
+    <p class="footer__word m-text-3" style="--len:7" data-8b-motion="register">hpaucar</p>
+    <div class="footer__cols">
+      <nav class="footer__nav" aria-label="Footer">
+        <ul data-8b-items=":scope > li">
+          {%- for item in site.nav %}
+          <li><a class="m-link" href="{{ item.url }}">{{ item.title }}</a></li>
+          {%- endfor %}
+          <li><a class="m-link" href="{{ site.nav_cta.url }}">{{ site.nav_cta.title }}</a></li>
+        </ul>
+      </nav>
+      <p class="footer__address">Facultad de Ingeniería de Sistemas e Informática<br>Universidad Nacional Mayor de San Marcos<br>Lima, Peru<br><a class="m-link" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <ul class="footer__social" data-8b-items=":scope > li">
+        {%- for s in site.social %}
+        <li><a class="m-link" href="{{ s.url }}">{{ s.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="footer__base">
+      <p class="m-text-4">© {{ site.time | date: '%Y' }} {{ site.author }} · Lima, Peru · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
+      <a class="m-link" href="#press">Back to the top</a>
+    </div>
+  </div>
+</footer>

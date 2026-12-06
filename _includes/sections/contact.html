@@ -1,0 +1,27 @@
+<!-- contact: details and a form that opens an email, four drums across the foot (animation: scene:contact-landing) -->
+<section id="contact" class="contact" data-8b-section="contact" aria-labelledby="contact-title">
+  <div class="wrap grid contact__grid">
+    <div class="contact__copy">
+      <h2 id="contact-title" class="m-text-2" data-8b-motion="register">Bring a question. Leave with a plan.</h2>
+      <dl class="contact__details" data-8b-items=":scope > div">
+        <div><dt class="m-text-4">Faculty</dt><dd>FISI, Universidad Nacional Mayor de San Marcos<br>Lima, Peru</dd></div>
+        <div><dt class="m-text-4">Email</dt><dd><a class="m-link" href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+        <div><dt class="m-text-4">Code</dt><dd><a class="m-link" href="https://github.com/hpaucar">github.com/hpaucar</a></dd></div>
+        <div><dt class="m-text-4">ORCID</dt><dd><a class="m-link" href="https://orcid.org/0000-0001-9565-3757">0000-0001-9565-3757</a></dd></div>
+      </dl>
+    </div>
+    <form class="contact__form" action="mailto:{{ site.email }}" data-mailto="{{ site.email }}" aria-label="Write to me">
+      <div class="contact__field"><label class="m-text-4" for="contact-name">Name</label><input id="contact-name" class="m-field" name="name" autocomplete="name" required></div>
+      <div class="contact__field"><label class="m-text-4" for="contact-email">Email</label><input id="contact-email" class="m-field" type="email" name="email" autocomplete="email" required></div>
+      <div class="contact__field"><label class="m-text-4" for="contact-message">How can I help?</label><textarea id="contact-message" class="m-field" name="message" rows="4"></textarea></div>
+      <button class="m-btn contact__send" type="submit"><span class="m-btn__label">Send</span></button>
+      <p class="contact__status" role="status" data-sent hidden>Thank you. Your email app should open now with the message ready.</p>
+    </form>
+    <div class="contact__lanes lanes" aria-hidden="true">
+      <div class="lane lane--down"><div class="lane__print"><div class="m-trail"></div></div><div class="drum"><div class="drum__disc m-disc"></div></div></div>
+      <div class="lane lane--down"><div class="lane__print"><div class="m-trail"></div></div><div class="drum"><div class="drum__disc m-disc"></div></div></div>
+      <div class="lane lane--down"><div class="lane__print"><div class="m-trail"></div></div><div class="drum"><div class="drum__disc m-disc"></div></div></div>
+      <div class="lane lane--down"><div class="lane__print"><div class="m-trail"></div></div><div class="drum"><div class="drum__disc m-disc"></div></div></div>
+    </div>
+  </div>
+</section>

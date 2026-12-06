@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  Free website template by 8B: https://8b.com/templates/dotdrum/
+  Source: https://github.com/8bsite/print-studio-website-template
+  MIT License (code) https://8b.com/ · Photos: Unsplash License, see CREDITS.md · Fonts: Google Fonts (OFL)
+  Adapted to Jekyll for hpaucar.github.io. Scroll motion: CSS scroll-driven animations and an inline script, no libraries.
+-->
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta name="author" content="{{ site.author }}">
+<meta name="generator" content="8B Templates">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/profile.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="{{ '/assets/img/favicon.ico' | relative_url }}">
+{% include styles.html %}
+</head>
+<body class="m-text">
+{% include nav.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+{% include scripts.html %}
+</body>
+</html>

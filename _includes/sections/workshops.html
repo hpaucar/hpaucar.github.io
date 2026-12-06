@@ -1,0 +1,24 @@
+<!-- workshops: five dated milestones beside a lane where a drum inks each date (animation: scene:workshops-index) -->
+<section id="workshops" class="workshops" data-8b-section="workshops" aria-labelledby="workshops-title">
+  <div class="wrap grid workshops__grid">
+    <div class="workshops__head">
+      <h2 id="workshops-title" class="m-text-2" data-8b-motion="register">The path so far.</h2>
+      <p class="m-text-5">From San Marcos to Rio de Janeiro and São Paulo, and back to the classroom in Lima.</p>
+      <figure class="m-photo workshops__photo" data-8b-motion="screen"><img src="https://images.unsplash.com/photo-1766932901295-d4185660341b?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=60" alt="People working side by side at long tables" width="1600" height="1067" loading="lazy"></figure>
+    </div>
+    <div class="workshops__sheet">
+      <div class="workshops__lane" aria-hidden="true"><div class="workshops__carriage"><div class="workshops__trail m-trail"></div><span class="workshops__drum m-disc"></span></div></div>
+      <ol class="workshops__list" data-8b-items=":scope > li">
+        {%- for m in site.data.milestones %}
+        <li class="session">
+          <p class="session__date"><time datetime="{{ m.datetime }}">{{ m.date }}</time></p>
+          <h3 class="m-text-6">{{ m.title }}</h3>
+          <p class="session__text">{{ m.text }}</p>
+          <p class="session__meta m-text-4">{{ m.meta }}</p>
+          <a class="m-link session__book" href="{{ m.link }}">{{ m.link_text }}</a>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+<!-- quote: request builder: choices on the left, a live ticket on the right, and a Send this request email button (no prices) -->
+<section id="quote" class="quote" data-8b-section="quote" aria-labelledby="quote-title">
+  <div class="wrap grid quote__grid">
+    <div class="quote__head">
+      <h2 id="quote-title" class="m-text-2" data-8b-motion="register">Work with me.</h2>
+      <p class="m-text-5">Consulting, talks, training or thesis co-advising. Pick what you need; the ticket writes the email for you.</p>
+    </div>
+    <form class="quote__form" aria-label="Request details">
+      <fieldset class="quote__set">
+        <legend class="m-text-4">Service</legend>
+        <label class="quote__choice"><input type="radio" name="service" data-label="Software consulting" checked><span>Software consulting</span></label>
+        <label class="quote__choice"><input type="radio" name="service" data-label="Talk or keynote"><span>Talk or keynote</span></label>
+        <label class="quote__choice"><input type="radio" name="service" data-label="Training course"><span>Training course</span></label>
+        <label class="quote__choice"><input type="radio" name="service" data-label="Thesis co-advising"><span>Thesis co-advising</span></label>
+      </fieldset>
+      <div class="quote__field">
+        <label class="m-text-4" for="quote-topic">Topic</label>
+        <select id="quote-topic" class="m-field" name="topic">
+          <option selected>Software architecture</option>
+          <option>Java backend development</option>
+          <option>Algorithms and data structures</option>
+          <option>Parallel and high-performance computing</option>
+          <option>IoT, MQTT and multi-agent systems</option>
+          <option>Research methods and papers</option>
+        </select>
+      </div>
+      <fieldset class="quote__set">
+        <legend class="m-text-4">Format</legend>
+        <label class="quote__choice"><input type="radio" name="format" data-label="Online" checked><span>Online</span></label>
+        <label class="quote__choice"><input type="radio" name="format" data-label="In person, Lima"><span>In person, Lima</span></label>
+      </fieldset>
+      <fieldset class="quote__set">
+        <legend class="m-text-4">Language</legend>
+        <label class="quote__choice"><input type="radio" name="language" data-label="Spanish" checked><span>Spanish</span></label>
+        <label class="quote__choice"><input type="radio" name="language" data-label="English"><span>English</span></label>
+        <label class="quote__choice"><input type="radio" name="language" data-label="Portuguese"><span>Portuguese</span></label>
+      </fieldset>
+    </form>
+    <aside class="quote__ticket m-surface" data-8b-motion="screen" aria-labelledby="quote-ticket-title">
+      <p id="quote-ticket-title" class="quote__ticket-title m-text-4">Request ticket</p>
+      <dl class="quote__lines">
+        <div><dt>Service</dt><dd data-out="service">Software consulting</dd></div>
+        <div><dt>Topic</dt><dd data-out="topic">Software architecture</dd></div>
+        <div><dt>Format</dt><dd data-out="format">Online</dd></div>
+        <div><dt>Language</dt><dd data-out="language">Spanish</dd></div>
+      </dl>
+      <p class="quote__total" aria-live="polite"><span class="m-text-4" data-out-label>Request</span><strong class="quote__sum m-text-6" data-out="total">Ready</strong></p>
+      <p class="quote__unit">Add your dates and details in the email.</p>
+      <a class="m-btn-2" data-quote-mail data-subject="Request from hpaucar.github.io" href="mailto:{{ site.email }}"><span class="m-btn-2__label">Send this request</span></a>
+      <p class="quote__note m-text-4">It opens your email app</p>
+    </aside>
+  </div>
+</section>
