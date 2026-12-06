@@ -465,8 +465,7 @@
 <style data-8b-part="section:footer">
 @layer sections {
   #footer { overflow: clip; padding-block: 72px 32px; background: var(--color-3); color: var(--color-1); }
-  #footer .footer__word { width: fit-content; white-space: nowrap; font-size: min(380px, min(100vw - 2 * var(--space-1), 1200px) / (var(--len) * 0.52)); }
-  #footer .footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 44px; padding-top: 28px; border-top: 2px solid var(--color-1); }
+  #footer .footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   #footer .footer__nav ul, #footer .footer__social { display: grid; gap: 10px; justify-items: start; align-content: start; }
   #footer .footer__base { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 56px; color: var(--color-4); }
   @media (max-width: 899px) {
@@ -681,7 +680,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   #workshops .workshops__list, #workshops .session,
   #runs .run, #faq .faq__item,
   #quote .quote__lines > div { border-color: color-mix(in srgb, var(--color-3) 22%, transparent); }
-  #runs .runs__log, #footer .footer__cols, #faq .faq__list,
+  #runs .runs__log, #faq .faq__list,
   #quote .quote__lines { border-top-color: color-mix(in srgb, var(--color-3) 55%, transparent); }
   #studio .studio__kit > div { border-top-color: var(--color-2); }
 
