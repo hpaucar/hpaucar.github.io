@@ -8,19 +8,18 @@ Loaded from images.unsplash.com. Free to use under the [Unsplash License](https:
 
 | # | Photo | Author | Used in |
 |---|---|---|---|
-| 1 | [7e3JPKP5Jm8](https://unsplash.com/photos/hand-rolling-black-ink-onto-a-surface-7e3JPKP5Jm8?utm_source=8b_templates&utm_medium=referral) | [Filippo Castegnaro](https://unsplash.com/@filippocastegnaro?utm_source=8b_templates&utm_medium=referral) | opening |
-| 2 | [SZOe18XtXfo](https://unsplash.com/photos/a-hand-applying-black-ink-to-white-paper-SZOe18XtXfo?utm_source=8b_templates&utm_medium=referral) | [Filippo Castegnaro](https://unsplash.com/@filippocastegnaro?utm_source=8b_templates&utm_medium=referral) | studio |
-| 3 | [qWM6whL_7vM](https://unsplash.com/photos/a-black-stapler-rests-on-a-desk-with-papers-qWM6whL_7vM?utm_source=8b_templates&utm_medium=referral) | [Duskfall Crew](https://unsplash.com/@duskfallcrew?utm_source=8b_templates&utm_medium=referral) | studio |
-| 4 | [TllDy710W10](https://unsplash.com/photos/hands-working-on-a-craft-project-with-art-supplies-TllDy710W10?utm_source=8b_templates&utm_medium=referral) | [Darien Attridge](https://unsplash.com/@dariendesigns?utm_source=8b_templates&utm_medium=referral) | studio |
-| 5 | [hhajZMO_tOg](https://unsplash.com/photos/a-table-topped-with-notebooks-and-papers-on-top-of-a-wooden-table-hhajZMO_tOg?utm_source=8b_templates&utm_medium=referral) | [tommao wang](https://unsplash.com/@tommaomaoer?utm_source=8b_templates&utm_medium=referral) | editions |
-| 6 | [MaStknZBF9U](https://unsplash.com/photos/a-close-up-of-a-bunch-of-cards-on-a-table-MaStknZBF9U?utm_source=8b_templates&utm_medium=referral) | [dkgreenlee](https://unsplash.com/@dkgreenlee?utm_source=8b_templates&utm_medium=referral) | editions |
-| 7 | [bo82Yn8dPUA](https://unsplash.com/photos/text-bo82Yn8dPUA?utm_source=8b_templates&utm_medium=referral) | [Crystal Y](https://unsplash.com/@slowlivecreate?utm_source=8b_templates&utm_medium=referral) | editions |
-| 8 | [En4c8k2PKTQ](https://unsplash.com/photos/a-stack-of-books-sitting-on-top-of-a-wooden-table-En4c8k2PKTQ?utm_source=8b_templates&utm_medium=referral) | [Vision Magazin](https://unsplash.com/@visionmagazin?utm_source=8b_templates&utm_medium=referral) | editions |
-| 9 | [uVqKhA3BuB4](https://unsplash.com/photos/a-close-up-of-an-open-book-on-a-table-uVqKhA3BuB4?utm_source=8b_templates&utm_medium=referral) | [Jurga Ka](https://unsplash.com/@jurgame?utm_source=8b_templates&utm_medium=referral) | editions |
-| 10 | [HPcU-8xdbs8](https://unsplash.com/photos/four-colorful-posters-on-a-brick-wall-HPcU-8xdbs8?utm_source=8b_templates&utm_medium=referral) | [Alexander Grigoryev](https://unsplash.com/@alex__grig?utm_source=8b_templates&utm_medium=referral) | editions |
-| 11 | [8s--4FGV2Ic](https://unsplash.com/photos/magazines-on-wooden-table-8s--4FGV2Ic?utm_source=8b_templates&utm_medium=referral) | [tommao wang](https://unsplash.com/@tommaomaoer?utm_source=8b_templates&utm_medium=referral) | editions |
-| 12 | [Ta_nrb1xg78](https://unsplash.com/photos/stack-of-weathered-blue-magazines-Ta_nrb1xg78?utm_source=8b_templates&utm_medium=referral) | [Shane Monarc](https://unsplash.com/@calowaii?utm_source=8b_templates&utm_medium=referral) | editions |
-| 13 | [ukTZrFNqCXU](https://unsplash.com/photos/adults-and-children-crafting-at-tables-with-plants-ukTZrFNqCXU?utm_source=8b_templates&utm_medium=referral) | [Luba Glazunova](https://unsplash.com/@l_glazunova?utm_source=8b_templates&utm_medium=referral) | workshops |
+| 1 | [OqtafYT5kTw](https://unsplash.com/photos/monitor-showing-java-programming-OqtafYT5kTw) | [Ilya Pavlov](https://unsplash.com/@ilyapavlov) | studio |
+| 2 | [jXd2FSvcRr8](https://unsplash.com/photos/blue-circuit-board-jXd2FSvcRr8) | [Umberto](https://unsplash.com/@umby) | studio |
+| 3 | [OVbeSXRk_9E](https://unsplash.com/photos/a-desk-with-a-computer-monitor-and-keyboard-on-it-OVbeSXRk_9E) | [Nikita Kachanovsky](https://unsplash.com/@nkachanovskyyy) | studio |
+| 4 | [m_HRfLhgABo](https://unsplash.com/photos/a-macbook-with-lines-of-code-on-its-screen-on-a-busy-desk-m_HRfLhgABo) | [Christopher Gower](https://unsplash.com/@cgower) | workshops (path) |
+| 5 | [vEmtcGx5nyQ](https://unsplash.com/photos/computer-screen-displaying-lines-of-code-vEmtcGx5nyQ) | [Jakub Żerdzicki](https://unsplash.com/@jakubzerdzicki) | courses: ADA |
+| 6 | [8qEB0fTe9Vw](https://unsplash.com/photos/laptop-screen-displaying-colorful-code-8qEB0fTe9Vw) | [Mohammad Rahmani](https://unsplash.com/@afgprogrammer) | courses: ED |
+| 7 | [ZiQkhI7417A](https://unsplash.com/photos/low-angle-photography-of-metal-structure-ZiQkhI7417A) | [Alina Grubnyak](https://unsplash.com/@alinnnaaaa) | courses: EDA |
+| 8 | [2JJ3wBHu4_0](https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0) | [Kevin Ache](https://unsplash.com/@kevinache) | courses: PP |
+| 9 | [eGGFZ5X2LnA](https://unsplash.com/photos/a-computer-chip-with-the-letter-a-on-top-of-it-eGGFZ5X2LnA) | [Igor Omilaev](https://unsplash.com/@omilaev) | courses: IDTD |
+| 10 | [nGoCBxiaRO0](https://unsplash.com/photos/an-abstract-image-of-a-sphere-with-dots-and-lines-nGoCBxiaRO0) | [Growtika](https://unsplash.com/@growtika) | courses: SI-I |
+| 11 | [xuTJZ7uD7PI](https://unsplash.com/photos/a-blue-background-with-lines-and-dots-xuTJZ7uD7PI) | [Conny Schneider](https://unsplash.com/@choys_) | courses: MI |
+| 12 | [xrVDYZRGdw4](https://unsplash.com/photos/macbook-pro-showing-programming-language-xrVDYZRGdw4) | [Emile Perron](https://unsplash.com/@emilep) | courses: GPC |
 
 ## Fonts (SIL Open Font License 1.1)
 

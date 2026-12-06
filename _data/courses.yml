@@ -1,51 +1,51 @@
 # Courses at UNMSM (FISI). Shown as the 8 cards of the "editions" section:
 # exactly 8 items, placed 2 per lane in 4 lanes (the scroll animation moves 4 lanes).
-# "photo" uses the template's Unsplash images (see CREDITS.md); replace with your own.
+# "photo" uses Unsplash images (see CREDITS.md).
 - title: Análisis y Diseño de Algoritmos
   code: ADA
   meta: Undergraduate · Software & CS
   url: https://github.com/hpaucar
-  photo: https://images.unsplash.com/photo-1721709384897-5afd4684eb93?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
-  alt: An open notebook lying on a desk among notebooks
+  photo: https://images.unsplash.com/photo-1760548425298-22aa4b60fc16?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
+  alt: A computer screen showing lines of code
 - title: Estructura de Datos
   code: ED
   meta: Undergraduate · Java, C, Python
   url: https://github.com/hpaucar
-  photo: https://images.unsplash.com/photo-1723588131343-ad089b18cf80?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
-  alt: A scatter of bright printed cards
+  photo: https://images.unsplash.com/photo-1607799279861-4dd421887fb3?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
+  alt: A laptop screen showing colorful code
 - title: Estructura de Datos Avanzadas
   code: EDA
   meta: Undergraduate · Trees, graphs, hashing
   url: https://github.com/hpaucar
-  photo: https://images.unsplash.com/photo-1669690972278-2680553fe7bd?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
-  alt: Two slim booklets casting long shadows
+  photo: https://images.unsplash.com/photo-1545987796-200677ee1011?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
+  alt: A web of lines and nodes like a graph
 - title: Programación Paralela
   code: PP
   meta: Undergraduate · C, OpenMP, MPI
   url: https://github.com/hpaucar
-  photo: https://images.unsplash.com/photo-1707989515901-e31084a89a37?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
-  alt: A loose pile of printed pamphlets on a table
+  photo: https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
+  alt: A rack of servers in a server room
 - title: Innovación Disruptiva y Transformación Digital
   code: IDTD
   meta: Undergraduate · Multi-agent systems, MLOps
   url: https://github.com/FISI-SM/intelligent-systems-repo
-  photo: https://images.unsplash.com/photo-1712640365578-fbdf50b55ddc?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
-  alt: The pages of a thin publication fanned open
+  photo: https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
+  alt: A computer chip labeled AI on a circuit board
 - title: Seminario de Investigación I
   code: SI-I
   meta: Undergraduate · Research proposal
   url: https://github.com/hpaucar
-  photo: https://images.unsplash.com/photo-1767652723573-161f1c223d63?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
-  alt: Four bold posters side by side on a wall
+  photo: https://images.unsplash.com/photo-1674027444485-cec3da58eef4?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
+  alt: An abstract sphere of dots and lines
 - title: Metodología de Investigación
   code: MI
   meta: Research methods · Thesis
   url: https://github.com/hpaucar
-  photo: https://images.unsplash.com/photo-1789811870656-7eba4d7a9acb?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
-  alt: Stacks of magazines laid out on a table
+  photo: https://images.unsplash.com/photo-1644088379091-d574269d422f?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
+  alt: A blue network of glowing lines and dots
 - title: Programación Competitiva
   code: GPC
   meta: Study group · Contests
   url: https://gpcunmsm.github.io/
-  photo: https://images.unsplash.com/photo-1790715077259-3be59b05110e?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
-  alt: A tall stack of magazines seen from the spines
+  photo: https://images.unsplash.com/photo-1484417894907-623942c8ee29?ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60
+  alt: A laptop showing code on a desk
